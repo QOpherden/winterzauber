@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Winterzauber">
+<meta name="theme-color" content="#8EAAC8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Leiser Winterzauber</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg id="scene" class="layer" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8EAAC8"/>
+      <stop offset="0.5" stop-color="#D3DFE6"/>
+      <stop offset="1" stop-color="#F8E7D3"/>
+    </linearGradient>
+    <filter id="paper" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+      <feDiffuseLighting in="n" lighting-color="#ffffff" surfaceScale="0.6" result="l">
+        <feDistantLight azimuth="235" elevation="64"/>
+      </feDiffuseLighting>
+      <feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.07" k2="0" k3="0" k4="0" result="t"/>
+      <feComposite in="t" in2="SourceAlpha" operator="in" result="tt"/>
+      <feDropShadow in="tt" dx="2" dy="5" stdDeviation="4" flood-color="#3B2A20" flood-opacity="0.3"/>
+    </filter>
+    <filter id="tex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="2" result="n"/>
+      <feDiffuseLighting in="n" lighting-color="#ffffff" surfaceScale="0.5" result="l">
+        <feDistantLight azimuth="235" elevation="66"/>
+      </feDiffuseLighting>
+      <feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.08" k2="0" k3="0" k4="0"/>
+    </filter>
+    <filter id="drop" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="1.5" dy="3" stdDeviation="2" flood-color="#1E3328" flood-opacity="0.4"/>
+    </filter>
+    <radialGradient id="shine" cx="0.33" cy="0.28" r="0.62">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="0.18" stop-color="#fff" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="0.4" cy="0.35" r="0.72">
+      <stop offset="0.5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.42"/>
+    </radialGradient>
+    <radialGradient id="snowball" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0.55" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D5E2EE"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD56B" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#FFD56B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE89A"/>
+      <stop offset="0.45" stop-color="#F0BC45"/>
+      <stop offset="1" stop-color="#B8802A"/>
+    </linearGradient>
+    <pattern id="pDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.3" fill="#fff" opacity="0.9"/></pattern>
+    <pattern id="pDotsRed" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.3" fill="#D9534F"/></pattern>
+    <pattern id="pStripes" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="4.5" height="10" fill="#fff" opacity="0.75"/></pattern>
+    <pattern id="pZig" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 8 L3.5 3 L7 8 L10.5 3 L14 8" fill="none" stroke="#fff" stroke-width="2" opacity="0.9"/></pattern>
+  </defs>
+  <rect width="1280" height="800" fill="url(#sky)" filter="url(#tex)"/>
+</svg>
+
+<svg id="mid" class="layer" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+
+<div id="dim"></div>
+
+<svg id="over" class="layer" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="gY"><stop offset="0" stop-color="#FFE27A" stop-opacity="0.95"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gR"><stop offset="0" stop-color="#FF8A7A" stop-opacity="0.95"/><stop offset="1" stop-color="#FF8A7A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gB"><stop offset="0" stop-color="#9AD8FF" stop-opacity="0.95"/><stop offset="1" stop-color="#9AD8FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gG"><stop offset="0" stop-color="#C6F59A" stop-opacity="0.95"/><stop offset="1" stop-color="#C6F59A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gStar"><stop offset="0" stop-color="#FFF2B8" stop-opacity="0.95"/><stop offset="0.4" stop-color="#FFE07A" stop-opacity="0.4"/><stop offset="1" stop-color="#FFE07A" stop-opacity="0"/></radialGradient>
+    <symbol id="flk" viewBox="-12 -12 24 24" overflow="visible"><path id="flkPath" d="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- Anzeigen unten -->
+<div class="hud" id="hud">
+  <div class="paper tag" id="timeTag">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 8.5V13l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span id="timeText">Noch 45 Min</span>
+  </div>
+  <div class="paper card meter">
+    <div class="label">Lautstärke</div>
+    <div class="levelbar" id="hudBar"><div class="needle" id="hudNeedle"></div></div>
+  </div>
+  <div class="paper card progress">
+    <div class="label" id="progText">Schmuck: 0 von 18</div>
+    <div class="dots" id="progressDots"></div>
+  </div>
+</div>
+
+<!-- Steuerknöpfe oben rechts -->
+<div id="controls">
+  <button id="btnPause" class="round paper" title="Pause (Leertaste)" aria-label="Pause">
+    <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+  </button>
+  <button id="btnFull" class="round paper" title="Vollbild" aria-label="Vollbild">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <button id="btnStop" class="round paper" title="Beenden" aria-label="Beenden">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<!-- Testmodus-Knöpfe -->
+<div id="demoPad" class="paper">
+  <span>Testmodus:</span>
+  <button data-lvl="quiet">leise</button>
+  <button data-lvl="pssst">Pssst</button>
+  <button data-lvl="loud">laut</button>
+</div>
+
+<!-- Hängende Schilder -->
+<div id="signLoud" class="sign">
+  <div class="strings"></div>
+  <div class="paper signcard red">
+    <b>Zu laut!</b>
+    <span>Die Szene wartet, bis es wieder leise ist.</span>
+  </div>
+</div>
+<div id="signPause" class="sign">
+  <div class="strings"></div>
+  <div class="paper signcard blue">
+    <b>Pause</b>
+    <span>Antippen oder Leertaste zum Weitermachen</span>
+  </div>
+</div>
+<div id="banner" class="paper">Der Baum ist fertig geschmückt!</div>
+
+<!-- Startbildschirm -->
+<div id="setup" class="screen show">
+  <div class="panel paper">
+    <h1>Leiser Winterzauber</h1>
+    <p class="sub">Je leiser die Klasse ist, desto schöner wird der Weihnachtsbaum.</p>
+    <div class="cols">
+      <div>
+        <section>
+          <h2>Wie lange läuft es?</h2>
+          <div class="seg" id="presets">
+            <button data-min="45">45 Min</button>
+            <button data-min="90">90 Min</button>
+          </div>
+          <div class="row">
+            <input type="range" id="dur" min="5" max="120" step="5" aria-label="Dauer in Minuten">
+            <output id="durOut">45 Min</output>
+          </div>
+        </section>
+        <section>
+          <h2>Neuer Schmuck alle …</h2>
+          <div class="seg" id="intervals">
+            <button data-iv="2">2 Min</button>
+            <button data-iv="2.5">2½ Min</button>
+            <button data-iv="3">3 Min</button>
+          </div>
+          <p class="hint" id="slotInfo"></p>
+        </section>
+        <section>
+          <h2>Kobolde kommen nach …</h2>
+          <div class="seg" id="kobolds">
+            <button data-kob="15">15 s Lärm</button>
+            <button data-kob="30">30 s Lärm</button>
+            <button data-kob="60">60 s Lärm</button>
+            <button data-kob="0">nie</button>
+          </div>
+          <p class="hint">Ein Kobold klaut immer nur ein Schmuckstück. Wird es rechtzeitig leise, läuft er weg.</p>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Ab wann ist es zu laut?</h2>
+          <div class="levelbar big" id="setupBar"><div class="needle" id="setupNeedle"></div></div>
+          <div class="row">
+            <span class="small">empfindlich</span>
+            <input type="range" id="sens" min="10" max="90" step="1" aria-label="Lautstärke-Grenze">
+            <span class="small">tolerant</span>
+          </div>
+          <div class="seg">
+            <button id="btnMic">Mikrofon testen</button>
+            <button id="btnCal">Kalibrieren</button>
+          </div>
+          <p class="hint" id="micMsg">Grün = leise, Gelb = „Pssst“, Rot = zu laut. Tipp: Kalibrieren, während die Klasse leise arbeitet.</p>
+        </section>
+        <section>
+          <label class="check"><input type="checkbox" id="demo"> Testmodus ohne Mikrofon (Lautstärke per Knopf oder Tasten 1, 2, 3)</label>
+        </section>
+      </div>
+    </div>
+    <button id="btnStart" class="bigbtn">Los geht’s!</button>
+  </div>
+</div>
+
+<!-- Endbildschirm -->
+<div id="end" class="screen">
+  <div class="panel paper small-panel">
+    <h1 id="endTitle">Die Zeit ist um!</h1>
+    <p class="sub" id="endText"></p>
+    <ul class="stats" id="endStats"></ul>
+    <div class="seg center">
+      <button id="btnAgain" class="bigbtn inline">Nochmal starten</button>
+      <button id="btnSettings" class="inline">Einstellungen</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
