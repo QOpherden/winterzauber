@@ -589,6 +589,25 @@ function updateTimeHud() {
   const rem = Math.max(0, st.durSec - st.elapsed);
   $('timeText').textContent = rem >= 60 ? `Noch ${Math.ceil(rem / 60)} Min` : `Noch ${Math.ceil(rem)} Sek`;
 }
+let lastNextTxt = '', lastNextCls = '';
+function updateNextTag() {
+  const count = countNow();
+  let txt, frac = 1, cls = '';
+  if (count >= st.slots) { txt = 'Der Baum ist voll geschmückt!'; cls = 'full'; }
+  else {
+    const into = st.quiet - count * st.ivSec;
+    const s = Math.ceil(Math.max(0, st.ivSec - into) / SPEED);
+    const t = s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} Min` : `${s} s`;
+    frac = into / st.ivSec;
+    const waiting = st.paused || st.state !== 'green';
+    txt = waiting ? `Schmuck wartet … noch ${t}` : `Nächstes Schmuckstück in ${t}`;
+    if (waiting) cls = 'hold';
+  }
+  if (cls !== lastNextCls) { $('nextTag').className = 'paper ribbon ' + cls; lastNextCls = cls; }
+  if (txt !== lastNextTxt) { $('nextText').textContent = txt; lastNextTxt = txt; }
+  $('nextFill').style.width = (clamp(frac, 0, 1) * 100).toFixed(1) + '%';
+}
+
 let lastKobTxt = '';
 function updateKobTimer() {
   const box = $('kobTimer');
@@ -620,15 +639,16 @@ function startRun() {
   kob.active = false; kob.g.style.display = 'none';
   stolenLayer.innerHTML = '';
   buildDots(); paintBars(); updateProgressHud(0); updateTimeHud();
-  $('setup').classList.remove('show'); $('end').classList.remove('show');
-  $('hud').classList.add('show'); $('controls').classList.add('show');
+  $('setup').classList.remove('show'); $('end').classList.remove('show'); $('rules').classList.remove('show');
+  $('hud').classList.add('show'); $('hudTop').classList.add('show'); $('controls').classList.add('show');
+  lastNextTxt = ''; lastNextCls = '-';
   $('demoPad').classList.toggle('show', cfg.demo);
   wake(true);
 }
 function finish(stopped) {
   st.running = false; st.paused = false;
   const count = countNow();
-  $('hud').classList.remove('show'); $('controls').classList.remove('show');
+  $('hud').classList.remove('show'); $('hudTop').classList.remove('show'); $('controls').classList.remove('show');
   $('signLoud').classList.remove('show'); $('signPause').classList.remove('show'); $('dim').classList.remove('on');
   let title, text;
   if (st.complete) { title = 'Wunderbar!'; text = 'Der Baum ist komplett geschmückt. Ihr wart super leise!'; }
@@ -711,6 +731,7 @@ function frame(now) {
   const loud = st.running && !st.paused && st.state === 'red';
   $('signLoud').classList.toggle('show', loud);
   if (loud) updateKobTimer();
+  if (st.running) updateNextTag();
   $('dim').classList.toggle('on', loud || (st.running && st.paused));
   bubble.setAttribute('opacity', st.running && !st.paused && st.state === 'yellow' ? 1 : 0);
   starGlow.setAttribute('opacity', st.complete ? f1(0.75 + 0.25 * Math.sin(t * 2)) : 0);
@@ -808,8 +829,23 @@ $('adjCal').onclick = () => calibrate($('adjCal'), $('adjMsg'));
 $('adjSens').oninput = e => { cfg.sens = Number(e.target.value); refreshSetup(); };
 $('adjDone').onclick = closeAdjust;
 $('btnAdjust').onclick = openAdjust;
+/* Regeln anzeigen, bevor es losgeht */
+function showRules() {
+  const p = planFor(cfg.dur, cfg.iv), every = fmtMin(p.ivSec / 60);
+  $('rulesSub').textContent = `Wir haben ${cfg.dur} Minuten Zeit.`;
+  $('rLeise').textContent = `Solange es leise ist, schneit es. ${p.ivSec / 60 === 1 ? 'Für jede Minute' : `Für je ${every} Minuten`} Ruhe kommt ein neues Schmuckstück an den Baum.`;
+  $('rZiel').textContent = `${p.slots} Schmuckstücke – dann leuchtet der Stern ganz oben!`;
+  $('rKobRow').style.display = cfg.kob > 0 ? '' : 'none';
+  $('rKob').textContent = `Bleibt es ${cfg.kob} Sekunden lang zu laut, kommt ein Kobold und klaut ein Schmuckstück. Werdet ihr vorher leise, läuft er weg!`;
+  $('setup').classList.remove('show');
+  $('rules').classList.add('show');
+}
 $('btnStart').onclick = async () => {
   if (!cfg.demo && !(await initMic())) return;
+  showRules();
+};
+$('rulesBack').onclick = () => { $('rules').classList.remove('show'); $('setup').classList.add('show'); };
+$('rulesGo').onclick = () => {
   if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
   startRun();
 };

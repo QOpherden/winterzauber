@@ -103,6 +103,17 @@
   </div>
 </div>
 
+<!-- Band oben links: nächstes Schmuckstück -->
+<div id="hudTop">
+  <div class="paper ribbon" id="nextTag">
+    <svg class="ico" viewBox="-12 -15 24 28"><rect x="-3.5" y="-14" width="7" height="5" rx="1" fill="#F2B544"/><circle cy="1" r="10" fill="#D9534F"/><circle cy="1" r="10" fill="url(#shade)"/><circle cy="1" r="10" fill="url(#shine)"/></svg>
+    <span class="txt">
+      <span id="nextText">Nächstes Schmuckstück in 2:00 Min</span>
+      <span class="nbar"><i id="nextFill"></i></span>
+    </span>
+  </div>
+</div>
+
 <!-- Steuerknöpfe oben rechts -->
 <div id="controls">
   <button id="btnAdjust" class="round paper" title="Lautstärke anpassen" aria-label="Lautstärke anpassen">
@@ -208,7 +219,55 @@
         </section>
       </div>
     </div>
-    <button id="btnStart" class="bigbtn">Los geht’s!</button>
+    <button id="btnStart" class="bigbtn">Weiter</button>
+  </div>
+</div>
+
+<!-- Regeln vor dem Start -->
+<div id="rules" class="screen">
+  <div class="panel paper rules-panel">
+    <h1>So funktioniert die Winterlandschaft</h1>
+    <p class="sub" id="rulesSub">Wir haben 45 Minuten Zeit.</p>
+    <div class="rules">
+      <div class="rule">
+        <div class="ricon" style="background:#5E9E7E"><svg viewBox="-12 -12 24 24"><use href="#flk" x="-11" y="-11" width="22" height="22" style="color:#fff"/></svg></div>
+        <div><b>Leise sein</b><span id="rLeise"></span></div>
+      </div>
+      <div class="rule">
+        <div class="ricon" style="background:#F2B544"><svg viewBox="-12 -12 24 24"><polygon points="0,-10 2.9,-4 9.5,-3.1 4.8,1.5 5.9,8.1 0,5 -5.9,8.1 -4.8,1.5 -9.5,-3.1 -2.9,-4" fill="#fff"/></svg></div>
+        <div><b>Unser Ziel</b><span id="rZiel"></span></div>
+      </div>
+      <div class="rule">
+        <div class="ricon" style="background:#E9B949"><span class="pst">Pst</span></div>
+        <div><b>Pssst!</b><span>Wird es etwas lauter, hört es auf zu schneien und es kommt kein Schmuck dazu.</span></div>
+      </div>
+      <div class="rule">
+        <div class="ricon" style="background:#D9534F"><span class="pst big">!</span></div>
+        <div><b>Zu laut</b><span>Die Winterlandschaft wartet, und der Schnee schmilzt langsam.</span></div>
+      </div>
+      <div class="rule" id="rKobRow">
+        <div class="ricon" style="background:#FFF8EC"><svg viewBox="-48 -144 96 96">
+          <path d="M-14 -86 L-44 -102 L-16 -74 Z M18 -86 L46 -102 L18 -74 Z" fill="#7DB55A"/>
+          <path d="M-16 -84 L-36 -96 L-17 -78 Z M20 -84 L38 -96 L20 -78 Z" fill="#F2A7A0"/>
+          <circle cx="2" cy="-82" r="21" fill="#7DB55A"/>
+          <path d="M-20 -94 Q-8 -142 30 -130 Q14 -114 24 -94 Z" fill="#D9534F"/>
+          <rect x="-21" y="-100" width="46" height="9" rx="4.5" fill="#FFF8EC" stroke="#E2CDB0"/>
+          <circle cx="31" cy="-130" r="6.5" fill="#FFF8EC" stroke="#E2CDB0"/>
+          <ellipse cx="-5" cy="-83" rx="5.5" ry="6.5" fill="#fff"/><ellipse cx="10" cy="-83" rx="5.5" ry="6.5" fill="#fff"/>
+          <circle cx="-3" cy="-82" r="3.2" fill="#2B2A33"/><circle cx="12" cy="-82" r="3.2" fill="#2B2A33"/>
+          <path d="M-6 -70 Q3 -62 12 -70" fill="none" stroke="#2B2A33" stroke-width="2.2" stroke-linecap="round"/>
+        </svg></div>
+        <div><b>Achtung, Kobolde!</b><span id="rKob"></span></div>
+      </div>
+      <div class="rule">
+        <div class="ricon" style="background:#6F95BC"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 8.5V13l3 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <div><b>Immer im Blick</b><span>Oben links steht, wann das nächste Schmuckstück kommt. Unten: Restzeit, Lautstärke und Schmuck.</span></div>
+      </div>
+    </div>
+    <div class="seg center">
+      <button id="rulesBack">Zurück</button>
+      <button id="rulesGo" class="bigbtn inline">Los geht’s!</button>
+    </div>
   </div>
 </div>
 
