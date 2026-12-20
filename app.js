@@ -641,7 +641,7 @@ function startRun() {
   buildDots(); paintBars(); updateProgressHud(0); updateTimeHud();
   $('setup').classList.remove('show'); $('end').classList.remove('show'); $('rules').classList.remove('show');
   $('hud').classList.add('show'); $('hudTop').classList.add('show'); $('controls').classList.add('show');
-  lastNextTxt = ''; lastNextCls = '-';
+  lastNextTxt = ''; lastNextCls = '-'; showPaused();
   $('demoPad').classList.toggle('show', cfg.demo);
   wake(true);
 }
@@ -649,7 +649,7 @@ function finish(stopped) {
   st.running = false; st.paused = false;
   const count = countNow();
   $('hud').classList.remove('show'); $('hudTop').classList.remove('show'); $('controls').classList.remove('show');
-  $('signLoud').classList.remove('show'); $('signPause').classList.remove('show'); $('dim').classList.remove('on');
+  $('signLoud').classList.remove('show'); $('dim').classList.remove('on'); showPaused();
   let title, text;
   if (st.complete) { title = 'Wunderbar!'; text = 'Der Baum ist komplett geschmückt. Ihr wart super leise!'; }
   else if (stopped) { title = 'Beendet'; text = `${count} von ${st.slots} Schmuckstücken hängen am Baum.`; }
@@ -666,14 +666,27 @@ function finish(stopped) {
 function togglePause() {
   if (!st.running || st.adjusting) return;
   st.paused = !st.paused;
-  $('signPause').classList.toggle('show', st.paused);
+  if (!st.paused) freshStart();
+  showPaused();
+}
+// Nach Pause oder Anpassen fair neu anfangen: was vorher laut war, zählt nicht weiter
+function freshStart() {
+  st.state = 'green'; st.cand = 'green'; st.candT = 0; st.loudRun = 0;
+  st.level = Math.min(st.level, cfg.sens - 5);
+}
+function showPaused() {
+  const p = st.running && st.paused && !st.adjusting;
+  $('signPause').classList.toggle('show', p);
+  $('btnPause').classList.toggle('on', st.running && st.paused);
+  $('pauseLabel').textContent = st.paused ? 'Weiter' : 'Pause';
+  document.querySelector('#hud .meter').classList.toggle('off', st.running && st.paused);
 }
 
 /* Lautstärke während der Stunde anpassen – Fortschritt bleibt erhalten */
 function openAdjust() {
   if (!st.running || st.adjusting) return;
   st.adjusting = true; st.wasPaused = st.paused; st.paused = true;
-  $('signPause').classList.remove('show');
+  showPaused();
   $('adjSens').value = cfg.sens; paintBars();
   $('adjMsg').textContent = 'Regler nach rechts = es darf lauter sein. Oder „Kalibrieren“, während alle leise sind.';
   $('adjMsg').className = 'hint';
@@ -682,8 +695,8 @@ function openAdjust() {
 function closeAdjust() {
   if (!st.adjusting) return;
   st.adjusting = false; st.paused = st.wasPaused;
-  st.loudRun = 0; st.cand = st.state; st.candT = 0;   // nach dem Anpassen fair neu anfangen
-  $('signPause').classList.toggle('show', st.paused);
+  freshStart();
+  showPaused();
   $('adjust').classList.remove('show');
 }
 

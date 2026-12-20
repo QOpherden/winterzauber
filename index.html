@@ -119,8 +119,10 @@
   <button id="btnAdjust" class="round paper" title="Lautstärke anpassen" aria-label="Lautstärke anpassen">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg>
   </button>
-  <button id="btnPause" class="round paper" title="Pause (Leertaste)" aria-label="Pause">
-    <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+  <button id="btnPause" class="pill paper" title="Pause, z. B. für eine Ansage (Leertaste)" aria-label="Pause">
+    <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L8.5 4.6A1 1 0 0 0 7 5.5z"/></svg>
+    <span id="pauseLabel">Pause</span>
   </button>
   <button id="btnFull" class="round paper" title="Vollbild" aria-label="Vollbild">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
@@ -154,7 +156,8 @@
   <div class="strings"></div>
   <div class="paper signcard blue">
     <b>Pause</b>
-    <span>Antippen oder Leertaste zum Weitermachen</span>
+    <span>Jetzt zählt die Lautstärke nicht. Der Schmuck bleibt sicher am Baum.</span>
+    <small>Antippen oder Leertaste zum Weitermachen</small>
   </div>
 </div>
 <div id="banner" class="paper">Der Baum ist fertig geschmückt!</div>
@@ -261,7 +264,7 @@
       </div>
       <div class="rule">
         <div class="ricon" style="background:#6F95BC"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 8.5V13l3 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-        <div><b>Immer im Blick</b><span>Oben links steht, wann das nächste Schmuckstück kommt. Unten: Restzeit, Lautstärke und Schmuck.</span></div>
+        <div><b>Immer im Blick</b><span>Oben links steht, wann das nächste Schmuckstück kommt. Bei Ansagen oder Besuch gibt es eine Pause – dann zählt die Lautstärke nicht.</span></div>
       </div>
     </div>
     <div class="seg center">

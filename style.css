@@ -82,6 +82,16 @@ button { font: inherit; }
   display: grid; place-items: center; opacity: .8; }
 .round:hover { opacity: 1; }
 .round svg { width: 22px; height: 22px; fill: currentColor; }
+.pill { height: 46px; padding: 0 18px 0 14px; border-radius: 23px; border: 0; background-color: var(--cream); color: var(--ink); cursor: pointer;
+  display: flex; align-items: center; gap: 8px; font: 700 18px/1 inherit; font-family: inherit; opacity: .9; }
+.pill:hover { opacity: 1; }
+.pill svg { width: 20px; height: 20px; fill: currentColor; }
+.pill .i-play { display: none; }
+.pill.on { background-color: #6F95BC; color: #fff; opacity: 1; }
+.pill.on .i-play { display: block; }
+.pill.on .i-pause { display: none; }
+.signcard small { display: block; font-size: clamp(12px, 1.3vw, 16px); opacity: .85; margin-top: .45em; }
+#hud .meter.off .levelbar { filter: grayscale(1); opacity: .45; }
 
 #demoPad { position: fixed; z-index: 8; left: 50%; top: 12px; transform: translateX(-50%); background-color: var(--cream); color: var(--ink);
   padding: 6px 10px; display: none; gap: 6px; align-items: center; font-weight: 700; font-size: 15px; }
