@@ -72,6 +72,12 @@ button { font: inherit; }
 .signcard b { display: block; font-size: clamp(34px, 6vw, 80px); line-height: 1.05; }
 .signcard span { display: block; font-size: clamp(14px, 1.7vw, 22px); font-weight: 700; margin-top: .2em; }
 .signcard.red { background-color: var(--red); }
+.kobtimer { margin-top: .5em; padding-top: .45em; border-top: 2px dashed rgba(255, 255, 255, .55); font-size: clamp(16px, 2.1vw, 28px); font-weight: 800; }
+.kobtimer.hide { display: none; }
+.kbar { height: .45em; margin: .3em auto 0; width: 80%; border-radius: .25em; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.kbar div { height: 100%; width: 100%; background: var(--gold); border-radius: .25em; transition: width .2s linear; }
+.kobtimer.urgent { animation: urgent .6s ease-in-out infinite alternate; }
+@keyframes urgent { from { transform: scale(1); } to { transform: scale(1.06); } }
 .signcard.blue { background-color: #6F95BC; }
 #signPause.show { pointer-events: auto; cursor: pointer; }
 @keyframes swing { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }

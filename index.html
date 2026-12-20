@@ -105,6 +105,9 @@
 
 <!-- Steuerknöpfe oben rechts -->
 <div id="controls">
+  <button id="btnAdjust" class="round paper" title="Lautstärke anpassen" aria-label="Lautstärke anpassen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg>
+  </button>
   <button id="btnPause" class="round paper" title="Pause (Leertaste)" aria-label="Pause">
     <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
   </button>
@@ -129,7 +132,11 @@
   <div class="strings"></div>
   <div class="paper signcard red">
     <b>Zu laut!</b>
-    <span>Die Szene wartet, bis es wieder leise ist.</span>
+    <span>Die Winterlandschaft wartet, bis es wieder leise ist.</span>
+    <div class="kobtimer" id="kobTimer">
+      <span id="kobText">Kobold kommt in 30 s</span>
+      <div class="kbar"><div id="kobFill"></div></div>
+    </div>
   </div>
 </div>
 <div id="signPause" class="sign">
@@ -162,6 +169,8 @@
         <section>
           <h2>Neuer Schmuck alle …</h2>
           <div class="seg" id="intervals">
+            <button data-iv="1">1 Min</button>
+            <button data-iv="1.5">1½ Min</button>
             <button data-iv="2">2 Min</button>
             <button data-iv="2.5">2½ Min</button>
             <button data-iv="3">3 Min</button>
@@ -200,6 +209,25 @@
       </div>
     </div>
     <button id="btnStart" class="bigbtn">Los geht’s!</button>
+  </div>
+</div>
+
+<!-- Lautstärke während der Stunde anpassen -->
+<div id="adjust" class="screen">
+  <div class="panel paper small-panel">
+    <h1>Lautstärke anpassen</h1>
+    <p class="sub">Der Schmuck bleibt am Baum. Solange dieses Fenster offen ist, ist Pause.</p>
+    <div class="levelbar big" id="adjBar"><div class="needle" id="adjNeedle"></div></div>
+    <div class="row">
+      <span class="small">empfindlich</span>
+      <input type="range" id="adjSens" min="10" max="90" step="1" aria-label="Lautstärke-Grenze">
+      <span class="small">tolerant</span>
+    </div>
+    <p class="hint" id="adjMsg">Regler nach rechts = es darf lauter sein. Oder „Kalibrieren“, während alle leise sind.</p>
+    <div class="seg center">
+      <button id="adjCal">Kalibrieren</button>
+      <button id="adjDone" class="bigbtn inline">Weiter</button>
+    </div>
   </div>
 </div>
 

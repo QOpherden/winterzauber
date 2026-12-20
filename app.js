@@ -272,9 +272,9 @@ function halfWidthAt(y) {
 }
 const SLOTS = (function () {
   const c = []; let row = 0;
-  for (let y = 228; y <= 585; y += 33, row++) {
+  for (let y = 226; y <= 588; y += 26, row++) {
     const hw = halfWidthAt(y); if (hw < 0) continue;
-    for (let x = CX - 210 + (row % 2 ? 19 : 0); x <= CX + 210; x += 38) if (Math.abs(x - CX) <= hw - 20) c.push([x, y]);
+    for (let x = CX - 212 + (row % 2 ? 15 : 0); x <= CX + 212; x += 30) if (Math.abs(x - CX) <= hw - 18) c.push([x, y]);
   }
   // Reihenfolge: jeweils der Platz, der am weitesten von allen bisherigen entfernt ist → Schmuck verteilt sich schön
   let cur = 0, bd = 1e9;
@@ -292,7 +292,7 @@ const SLOTS = (function () {
   }
   return order;
 })();
-const MAX_SLOTS = Math.min(40, SLOTS.length);
+const MAX_SLOTS = Math.min(80, SLOTS.length);
 
 /* ================= Schmuck zeichnen ================= */
 const OCOLS = ['#D9534F', '#7FA7C9', '#F2B544', '#9CCFB8', '#C98BB0'];
@@ -439,7 +439,7 @@ function confetti() {
 }
 
 /* ================= Einstellungen ================= */
-const DEF = { dur: 45, iv: 2.5, sens: 50, kob: 30, demo: false };
+const DEF = { dur: 45, iv: 2, sens: 50, kob: 30, demo: false };
 let cfg = Object.assign({}, DEF);
 try { Object.assign(cfg, JSON.parse(localStorage.getItem('lwz-cfg') || '{}')); } catch (e) { /* ignorieren */ }
 if (params.has('demo')) cfg.demo = true;
@@ -500,7 +500,7 @@ const st = {
 const ornEls = [];
 const rank = s => ({ green: 0, yellow: 1, red: 2 })[s];
 const countNow = () => Math.min(st.slots, Math.floor(st.quiet / st.ivSec + 1e-6));
-const ornScale = () => st.slots <= 20 ? 1 : st.slots <= 30 ? 0.85 : 0.74;
+const ornScale = () => st.slots <= 20 ? 1 : st.slots <= 30 ? 0.85 : st.slots <= 45 ? 0.72 : 0.6;
 
 function makeOrnament(i, parent, animate) {
   const [x, y] = SLOTS[i];
@@ -570,12 +570,12 @@ function zoneGradient() {
   const a = cfg.sens, b = Math.min(100, cfg.sens + BAND);
   return `linear-gradient(to right, #8FCBB0 0 ${a}%, #F2C45A ${a}% ${b}%, #E0625C ${b}% 100%)`;
 }
-function paintBars() { $('hudBar').style.background = zoneGradient(); $('setupBar').style.background = zoneGradient(); }
+function paintBars() { for (const id of ['hudBar', 'setupBar', 'adjBar']) $(id).style.background = zoneGradient(); }
 function buildDots() {
   const d = $('progressDots'); d.innerHTML = '';
-  const cols = st.slots <= 20 ? Math.min(st.slots, 10) : Math.ceil(st.slots / 2);
-  d.style.setProperty('--cols', cols);
-  d.style.setProperty('--dot', st.slots <= 20 ? '.78em' : '.5em');
+  const rows = st.slots <= 20 ? Math.ceil(st.slots / 10) : st.slots <= 40 ? 2 : 4;
+  d.style.setProperty('--cols', Math.ceil(st.slots / rows));
+  d.style.setProperty('--dot', st.slots <= 20 ? '.78em' : st.slots <= 40 ? '.5em' : '.42em');
   for (let i = 0; i < st.slots; i++) d.appendChild(document.createElement('i'));
 }
 function updateProgressHud(count) {
@@ -589,6 +589,22 @@ function updateTimeHud() {
   const rem = Math.max(0, st.durSec - st.elapsed);
   $('timeText').textContent = rem >= 60 ? `Noch ${Math.ceil(rem / 60)} Min` : `Noch ${Math.ceil(rem)} Sek`;
 }
+let lastKobTxt = '';
+function updateKobTimer() {
+  const box = $('kobTimer');
+  let show = cfg.kob > 0, txt = '', frac = 0;
+  if (kob.active && ['in', 'shake', 'drop'].includes(kob.phase)) txt = 'Ein Kobold ist unterwegs! Schnell leise sein!';
+  else if (kob.active && kob.phase !== 'flee') txt = 'Der Kobold hat ein Schmuckstück geklaut!';
+  else if (kob.active || countNow() === 0) show = false;
+  else {
+    frac = 1 - st.loudRun / cfg.kob;
+    txt = `Kobold kommt in ${Math.max(0, Math.ceil((cfg.kob - st.loudRun) / SPEED))} s`;
+  }
+  box.classList.toggle('hide', !show);
+  box.classList.toggle('urgent', show && (kob.active || frac < 0.34));
+  if (txt !== lastKobTxt) { $('kobText').textContent = txt; lastKobTxt = txt; }
+  $('kobFill').style.width = (clamp(frac, 0, 1) * 100).toFixed(1) + '%';
+}
 let bannerTimer = 0;
 function showBanner(text) {
   const b = $('banner'); b.textContent = text; b.classList.add('show');
@@ -598,7 +614,7 @@ function showBanner(text) {
 /* ================= Ablauf ================= */
 function startRun() {
   const p = planFor(cfg.dur, cfg.iv);
-  Object.assign(st, { running: true, paused: false, slots: p.slots, ivSec: p.ivSec, durSec: cfg.dur * 60,
+  Object.assign(st, { running: true, paused: false, adjusting: false, slots: p.slots, ivSec: p.ivSec, durSec: cfg.dur * 60,
     elapsed: 0, quiet: 0, state: 'green', cand: 'green', candT: 0, loudRun: 0, snow: 0.15, stolen: 0, complete: false, shownCount: -1 });
   clearOrnaments(); setTopper(false); starGlow.setAttribute('opacity', 0);
   kob.active = false; kob.g.style.display = 'none';
@@ -628,9 +644,27 @@ function finish(stopped) {
   wake(false);
 }
 function togglePause() {
-  if (!st.running) return;
+  if (!st.running || st.adjusting) return;
   st.paused = !st.paused;
   $('signPause').classList.toggle('show', st.paused);
+}
+
+/* Lautstärke während der Stunde anpassen – Fortschritt bleibt erhalten */
+function openAdjust() {
+  if (!st.running || st.adjusting) return;
+  st.adjusting = true; st.wasPaused = st.paused; st.paused = true;
+  $('signPause').classList.remove('show');
+  $('adjSens').value = cfg.sens; paintBars();
+  $('adjMsg').textContent = 'Regler nach rechts = es darf lauter sein. Oder „Kalibrieren“, während alle leise sind.';
+  $('adjMsg').className = 'hint';
+  $('adjust').classList.add('show');
+}
+function closeAdjust() {
+  if (!st.adjusting) return;
+  st.adjusting = false; st.paused = st.wasPaused;
+  st.loudRun = 0; st.cand = st.state; st.candT = 0;   // nach dem Anpassen fair neu anfangen
+  $('signPause').classList.toggle('show', st.paused);
+  $('adjust').classList.remove('show');
 }
 
 /* ================= Hauptschleife ================= */
@@ -676,6 +710,7 @@ function frame(now) {
 
   const loud = st.running && !st.paused && st.state === 'red';
   $('signLoud').classList.toggle('show', loud);
+  if (loud) updateKobTimer();
   $('dim').classList.toggle('on', loud || (st.running && st.paused));
   bubble.setAttribute('opacity', st.running && !st.paused && st.state === 'yellow' ? 1 : 0);
   starGlow.setAttribute('opacity', st.complete ? f1(0.75 + 0.25 * Math.sin(t * 2)) : 0);
@@ -711,7 +746,7 @@ function frame(now) {
 
   // Anzeigen
   const pos = clamp(st.level, 0, 100) + '%';
-  $('hudNeedle').style.left = pos; $('setupNeedle').style.left = pos;
+  $('hudNeedle').style.left = pos; $('setupNeedle').style.left = pos; $('adjNeedle').style.left = pos;
   if ((hudTick += dt) > 0.25) { hudTick = 0; if (st.running) updateTimeHud(); }
 
   requestAnimationFrame(frame);
@@ -752,9 +787,9 @@ $('dur').oninput = e => { cfg.dur = Number(e.target.value); refreshSetup(); };
 $('sens').oninput = e => { cfg.sens = Number(e.target.value); refreshSetup(); };
 $('demo').onchange = e => { cfg.demo = e.target.checked; refreshSetup(); };
 $('btnMic').onclick = () => { if (cfg.demo) { cfg.demo = false; refreshSetup(); } initMic(); };
-$('btnCal').onclick = async () => {
+async function calibrate(btn, msg) {
   if (!cfg.demo && !(await initMic())) return;
-  const btn = $('btnCal'); let sum = 0, n = 0; const t0 = performance.now();
+  let sum = 0, n = 0; const t0 = performance.now();
   btn.disabled = true;
   const iv = setInterval(() => {
     sum += st.level; n++;
@@ -763,10 +798,16 @@ $('btnCal').onclick = async () => {
     if (performance.now() - t0 > 4000) {
       clearInterval(iv); btn.disabled = false; btn.textContent = 'Kalibrieren';
       cfg.sens = clamp(Math.round(sum / n + 10), 15, 88); refreshSetup();
-      $('micMsg').textContent = 'Fertig! Die Grenze liegt jetzt etwas über der gemessenen Ruhe.'; $('micMsg').className = 'hint';
+      $('adjSens').value = cfg.sens;
+      msg.textContent = 'Fertig! Die Grenze liegt jetzt etwas über der gemessenen Ruhe.'; msg.className = 'hint';
     }
   }, 100);
-};
+}
+$('btnCal').onclick = () => calibrate($('btnCal'), $('micMsg'));
+$('adjCal').onclick = () => calibrate($('adjCal'), $('adjMsg'));
+$('adjSens').oninput = e => { cfg.sens = Number(e.target.value); refreshSetup(); };
+$('adjDone').onclick = closeAdjust;
+$('btnAdjust').onclick = openAdjust;
 $('btnStart').onclick = async () => {
   if (!cfg.demo && !(await initMic())) return;
   if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
